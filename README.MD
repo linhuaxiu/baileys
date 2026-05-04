@@ -28,6 +28,7 @@ Script ini berfungsi sebagai **base/mentahan**. Fokus utama pengembangannya adal
 **PENTING:** Proyek ini tidak berafiliasi, terkait, diotorisasi, didukung, atau terhubung secara resmi dengan WhatsApp atau anak perusahaannya. Situs resmi WhatsApp dapat diakses di whatsapp.com.
 
 1. **Tanggung Jawab Pengguna:** Pengelola tidak mendukung penggunaan script ini untuk melanggar Ketentuan Layanan WhatsApp. Pengguna bertanggung jawab penuh atas segala aktivitas yang dilakukan.
+
 2. **Penggunaan Bijak:** Sangat disarankan untuk menghindari aktivitas spam atau otomatisasi yang berlebihan guna menjaga keamanan akun masing-masing.
 
 3. **Status Proyek:** Kode ini disediakan sebagai referensi teknis bagi pengembang yang ingin mendalami library Baileys.
@@ -40,6 +41,7 @@ Script ini berfungsi sebagai **base/mentahan**. Fokus utama pengembangannya adal
 Agar proyek kamu selalu menggunakan versi stabil dari Lin Hua Xiu, tambahkan baris berikut secara manual ke dalam file package.json milikmu:
 
 **Opsi 1: Menggunakan Nama Repositori**
+
 Gunakan ini jika kamu ingin menggunakan identitas paket langsung dari sumbernya.
 
 ```json
@@ -49,6 +51,7 @@ Gunakan ini jika kamu ingin menggunakan identitas paket langsung dari sumbernya.
 ```
 
 **Opsi 2: Menggunakan Nama Alias (Direkomendasikan)**
+
 Gunakan ini agar kamu tetap bisa melakukan import ... from 'baileys' tanpa harus mengubah kode yang sudah ada.
 
 ```json
@@ -204,7 +207,9 @@ const sock = makeWASocket({
 Mengapa Mengatur Browser?
 
 ● **Identifikasi Sesi:** Memudahkan kamu memantau sesi mana yang aktif melalui pengaturan "Perangkat Tertaut" di aplikasi WhatsApp HP.
+
 ● **Keamanan:** Konsistensi user-agent (seperti menggunakan Ubuntu Safari secara tetap) dapat membantu mengurangi risiko deteksi aktivitas mencurigakan oleh sistem keamanan WhatsApp.
+
 ● **Personalisasi:** Memberikan identitas unik pada koneksi bot Wileys milikmu.
 
 ### Hubungkan dengan QR Code
@@ -226,8 +231,11 @@ const sock = makeWASocket({
 **Langkah-langkah:**
 
 ● Jalankan script di terminal kamu.
+
 ● Tunggu hingga QR Code muncul.
+
 ● Buka WhatsApp di ponsel > Perangkat Tertaut > Tautkan Perangkat.
+
 ● Pindai QR Code yang muncul di terminal.
 
 ### Hubungkan dengan Pairing Code
@@ -238,6 +246,7 @@ Metode ini memungkinkan kamu menghubungkan akun tanpa perlu memindai QR Code. Sa
 > Catatan Penting: Pairing code dirancang untuk koneksi satu perangkat sebagai klien WhatsApp Web. Pastikan nomor yang digunakan mengikuti format internasional (kode negara + nomor telepon) tanpa tanda +, spasi, atau karakter lainnya.
 
 **1. Pairing Normal**
+
 Gunakan metode ini untuk mendapatkan kode acak yang dihasilkan secara otomatis oleh sistem WhatsApp.
 
 ```javascript
@@ -255,6 +264,7 @@ if (!sock.authState.creds.registered) {
 ```
 
 **2. Pairing Kustom**
+
 Lin Hua Xiu juga mendukung permintaan kode dengan identitas kustom (maksimal 8 karakter). Ini membuat proses autentikasi terasa lebih personal.
 
 ```javascript
@@ -273,6 +283,7 @@ if (!sock.authState.creds.registered) {
 ```
 
 **💡 Cara Menggunakan Kode Pairing:**
+
 1. Jalankan script hingga muncul 8 digit kode di terminal.
 2. Buka WhatsApp di ponsel kamu.
 3. Klik Titik Tiga (Menu) > Perangkat Tertaut > Tautkan Perangkat.
@@ -307,7 +318,9 @@ const sock = makeWASocket({
 Untuk meningkatkan kecepatan respon dan mengurangi beban request ke server WhatsApp, sangat disarankan untuk mengimplementasikan Caching. Fitur ini akan menyimpan informasi grup (seperti nama, deskripsi, dan daftar anggota) sementara di memori.
 
 **Keuntungan:**
+
 ● Mengurangi pemrosesan data yang berulang.
+
 ● Menghindari rate limit dari WhatsApp saat menangani banyak pesan grup secara bersamaan.
 
 ```javascript
@@ -497,9 +510,9 @@ sock.ev.on('messages.update', async (event) => {
 
 Saat bot dihubungkan untuk pertama kalinya (setelah scan QR atau Pairing), sistem akan melewati urutan event berikut secara otomatis:
 
-1. Triger Restart: Event connection.update akan dipicu untuk meminta restart pada instance socket. Hal ini diperlukan agar kredensial yang baru saja terverifikasi dapat dimuat dengan sempurna ke dalam sistem.
+1. **Triger Restart:** Event connection.update akan dipicu untuk meminta restart pada instance socket. Hal ini diperlukan agar kredensial yang baru saja terverifikasi dapat dimuat dengan sempurna ke dalam sistem.
 
-2. Sinkronisasi Riwayat: Setelah berhasil terhubung kembali, pesan-pesan riwayat (chat lama) akan mulai masuk dan diterima melalui event messaging.history-set.
+2. **Sinkronisasi Riwayat:** Setelah berhasil terhubung kembali, pesan-pesan riwayat (chat lama) akan mulai masuk dan diterima melalui event messaging.history-set.
 
 > [!TIP]
 > Pastikan kamu sudah menyiapkan handler untuk event messaging.history-set jika ingin mengolah atau menyimpan riwayat pesan lama ke dalam database saat pertama kali bot dijalankan.
@@ -547,7 +560,9 @@ sock.ev.on('contacts.upsert', () => {
 **Manfaat Menggunakan Store:**
 
 ● **Pengambilan Pesan Cepat:** Menyediakan fungsi seperti `loadMessages` untuk memanggil kembali pesan lama tanpa harus menunggu request ke server.
+
 ● **Manajemen Kontak:** Bot bisa mengenali nama kontak meskipun nomor tersebut tidak tersimpan di buku telepon server.
+
 ● **Integritas Data:** Membantu fitur lain seperti Dekripsi Vote Poll karena memiliki referensi pesan asli yang dibutuhkan.
 
 
@@ -568,22 +583,23 @@ Dalam ekosistem WhatsApp, setiap tujuan pesan (baik itu individu, grup, maupun s
 
 **Catatan Penting:**
 ● **Nomor Telepon:* Saat menggunakan JID individu, pastikan nomor telepon ditulis dalam format internasional tanpa tanda plus `(+)`, spasi, atau tanda strip `(-)`.
+
 ● ***Grup JID:** ID grup biasanya dihasilkan secara otomatis oleh server WhatsApp saat grup dibuat. Kamu bisa mendapatkan ID ini melalui event groups.upsert atau dengan mengecek metadata grup.
-**Status:** JID `status@broadcast` digunakan jika kamu ingin membaca update status orang lain atau mengirimkan status melalui bot.
+
+● **Status:** JID `status@broadcast` digunakan jika kamu ingin membaca update status orang lain atau mengirimkan status melalui bot.
 
 
 ## 🔧 Fungsi Utilitas
 
 Lin Hua Xiu menyertakan beberapa fungsi utilitas untuk mempermudah pemrosesan data pesan dan optimasi performa:
 
-- `getContentType(message)`
-Membantu kamu mengidentifikasi tipe konten di dalam pesan secara akurat (apakah itu pesan teks, gambar, video, atau tipe lainnya) tanpa perlu melakukan pengecekan manual yang rumit.
-- `getDevice(id)`
-Digunakan untuk mengetahui jenis perangkat yang digunakan oleh pengirim pesan berdasarkan ID pesan tersebut.
-- `makeCacheableSignalKeyStore(store, log)`
-Fungsi krusial untuk mempercepat proses Signal Key Store. Utilitas ini sangat direkomendasikan untuk meningkatkan kecepatan autentikasi dan efisiensi penyimpanan sesi.
-- `downloadContentFromMessage(message, type)`
-Fungsi utama untuk mengunduh konten media (seperti foto, video, atau pesan suara) langsung dari server WhatsApp ke dalam bentuk Buffer.
+
+- `getContentType(message)` Membantu kamu mengidentifikasi tipe konten di dalam pesan secara akurat (apakah itu pesan teks, gambar, video, atau tipe lainnya) tanpa perlu melakukan pengecekan manual yang rumit.
+
+
+- `getDevice(id)` Digunakan untuk mengetahui jenis perangkat yang digunakan oleh pengirim pesan berdasarkan ID pesan tersebut.
+- `makeCacheableSignalKeyStore(store, log)` Fungsi krusial untuk mempercepat proses Signal Key Store. Utilitas ini sangat direkomendasikan untuk meningkatkan kecepatan autentikasi dan efisiensi penyimpanan sesi.
+- `downloadContentFromMessage(message, type)` Fungsi utama untuk mengunduh konten media (seperti foto, video, atau pesan suara) langsung dari server WhatsApp ke dalam bentuk Buffer.
 
 
 ## 📤 Kirim Pesan
@@ -771,6 +787,7 @@ await sock.sendMessage(
 Secara bawaan, pengiriman pesan melalui API tidak otomatis menghasilkan pratinjau tautan seperti pada aplikasi WhatsApp resmi. Library Lin Hua Xiu mendukung pembuatan pratinjau tautan secara manual untuk meningkatkan tampilan pesan kamu.
 
 **Persyaratan**
+
 Kamu perlu menginstal library tambahan untuk mengambil metadata dari situs web:
 
 ```bash
@@ -778,6 +795,7 @@ npm install link-preview-js
 ```
 
 **Cara Penggunaan**
+
 Cukup kirimkan pesan teks yang berisi URL yang valid. Sistem akan mencoba memproses pratinjau jika fitur tersebut diaktifkan atau didukung oleh handler pesan kamu.
 
 ```javascript
@@ -796,9 +814,11 @@ await sock.sendMessage(
 ### Pesan Media 
 
 **📷 Pesan Media (Gambar, Video, Stiker, & Audio)**
+
 Pengiriman media di Lin Hua Xiu dirancang untuk efisiensi maksimal. Library ini tidak memuat seluruh data media ke dalam memori (RAM), melainkan melakukan enkripsi secara bertahap menggunakan sistem Stream.
 
 **💡 Tips Hemat Memori**
+
 Gunakan format `{ url: '...' }` atau `{ stream: Stream }` daripada menggunakan Buffer langsung untuk mencegah lonjakan penggunaan RAM saat mengirim file berukuran besar.
 
 #### Pesan Gif
@@ -953,8 +973,11 @@ await sock.sendMessage(jid, buttonMessage)
 ```
 
 Komponen Utama:
+
 ● **text:**Pesan utama atau isi instruksi.
+
 ● **footer:** Teks kecil yang muncul di bagian bawah pesan (biasanya untuk keterangan tambahan).
+
 ● **buttons:** Array yang berisi objek tombol. Setiap tombol membutuhkan buttonId sebagai identitas unik dan displayText untuk label tombol.
 
 > [!CAUTION]
@@ -991,9 +1014,13 @@ await sock.sendMessage(jid, buttonMessage)
 ```
 
 Detail Penggunaan:
+
 ● **image:** Bisa berupa URL gambar, path file lokal, atau Buffer.
+
 ● **caption:** Teks penjelasan yang muncul tepat di bawah gambar.
+
 ● **footer:** Teks kecil yang muncul di bagian bawah pesan (biasanya untuk keterangan tambahan).
+
 ● **buttons:** Array yang berisi objek tombol. Setiap tombol membutuhkan buttonId sebagai identitas unik dan displayText untuk label tombol.
 
 > [!TIP]
@@ -1031,9 +1058,13 @@ await sock.sendMessage(jid, buttonMessage)
 ```
 
 Detail Penggunaan:
+
 ● **video:** Mendukung URL, Buffer, atau path file lokal.
+
 ● **caption:** Teks penjelasan yang muncul tepat di bawah video.
+
 ● **footer:** Teks kecil yang muncul di bagian bawah pesan (biasanya untuk keterangan tambahan).
+
 ● **buttons:** Array yang berisi objek tombol. Setiap tombol membutuhkan buttonId sebagai identitas unik dan displayText untuk label tombol.
 
 > [!IMPORTANT]
@@ -1120,8 +1151,11 @@ await sock.sendMessage(jid, listMessage)
 ```
 
 Struktur Komponen:
+
 ● **sections:** Array bagian menu. Kamu bisa membagi menu menjadi beberapa kategori (misalnya: Diamond ML, Diamond FF, Jasa Joki).
+
 ● **rows:** Isi dari setiap bagian. Setiap baris memiliki title (nama produk), description (penjelasan singkat), dan rowId (perintah yang akan dikirim bot saat diklik).
+
 ● **buttonText:** Teks pada tombol utama yang membuka daftar menu.
 
 > [!TIP]
@@ -1165,7 +1199,9 @@ await sock.sendMessage(jid, {
 > [!IMPORTANT]
 > Ketentuan Edit:
 ● Fitur ini hanya dapat digunakan untuk pesan bertipe teks.
+
 ● Sama seperti di aplikasi resmi, terdapat batas waktu tertentu sejak pesan dikirim di mana pesan tersebut masih bisa diedit.
+
 ● Pesan yang telah diedit akan memiliki label "Diedit" (Edited) di perangkat penerima.
 
 ## 🖼️ Manipulasi Pesan Media
@@ -1286,10 +1322,15 @@ await sock.readMessages([key1, key2, key3])
 Kamu bisa mengatur status kehadiran bot di dalam obrolan tertentu (Grup maupun Pribadi). Status ini akan bertahan selama kurang lebih 10 detik.
 
 **Pilihan Status (presence):**
+
 ● **available:** Menampilkan status Online.
+
 ● **composing:** Menampilkan status "Sedang mengetik...".
+
 ● **recording:** Menampilkan status "Sedang merekam audio...".
+
 ● **paused:** Berhenti mengetik/merekam.
+
 ● **unavailable:** Menampilkan status Offline.
 
 ```javascript
@@ -1669,10 +1710,13 @@ await sock.presenceSubscribe(jid)
 
 Status yang Didukung:
 
-**composing:** Pengguna sedang mengetik pesan teks.
-**recording:** Pengguna sedang merekam pesan suara (VN).
-**available:** Pengguna sedang aktif (online).
-**unavailable:** Pengguna sedang tidak aktif (offline).
+● **composing:** Pengguna sedang mengetik pesan teks.
+
+● **recording:** Pengguna sedang merekam pesan suara (VN).
+
+● **available:** Pengguna sedang aktif (online).
+
+● **unavailable:** Pengguna sedang tidak aktif (offline).
 
 > [!NOTE]
 > Status available (online) sering kali hanya muncul jika pengguna tersebut juga menyimpan nomor bot kamu atau ada interaksi obrolan yang aktif, tergantung pada pengaturan privasi masing-masing individu.
@@ -1759,9 +1803,13 @@ await sock.groupParticipantsUpdate(
 ```
 
 **Penjelasan Parameter Aksi:** 
+
 ● **add:** Menambahkan peserta baru ke dalam grup.
+
 ● **remove:** Mengeluarkan (kick) peserta dari grup.
+
 ● **promote:** Menaikkan jabatan peserta menjadi Admin.
+
 ● **demote:** Menurunkan jabatan admin menjadi Anggota Biasa.
 
 > [!WARNING]
@@ -2095,8 +2143,11 @@ console.log(`Privasi 'Terakhir Dilihat' berhasil diubah menjadi: ${value}`)
 Penjelasan Opsi:
 
 ● **all:** Semua orang dapat melihat status online/terakhir dilihat.
+
 ● **contacts:** Hanya nomor yang tersimpan di kontak bot yang bisa melihat.
+
 ● **contact_blacklist:** Semua kontak kecuali mereka yang ada di daftar hitam.
+
 ● **none:** Tidak ada siapapun yang bisa melihat (fitur ini juga akan membuat bot tidak bisa melihat status online orang lain).
 
 > [!TIP]
@@ -2115,7 +2166,9 @@ console.log(`Privasi status 'Online' berhasil diubah menjadi: ${value}`)
 ```
 
 Penjelasan Opsi:
+
 ● **all:** Semua orang dapat melihat saat bot sedang online.
+
 ● **match_last_seen:** Status online bot hanya akan terlihat oleh orang yang diizinkan melihat status Last Seen (Terakhir Dilihat) kamu.
 
 > [!NOTE]
@@ -2134,9 +2187,13 @@ console.log(`Hak akses foto profil berhasil diubah menjadi: ${value}`)
 ```
 
 Penjelasan Opsi:
+
 ● **all:** Foto profil dapat dilihat oleh semua orang, termasuk nomor yang tidak disimpan.
+
 ● **contacts:** Hanya kontak yang tersimpan di buku telepon bot yang dapat melihat foto profil.
+
 ● **contact_blacklist:** Semua kontak kecuali mereka yang ada di daftar blokir privasi.
+
 ● **none:** Foto profil tidak akan terlihat oleh siapa pun (akan muncul sebagai gambar profil default kosong).
 
 >[!TIP]
@@ -2155,9 +2212,13 @@ console.log(`Hak akses pembaruan status berhasil diubah menjadi: ${value}`)
 ```
 
 Penjelasan Opsi:
+
 ● **all:** Status dapat dilihat oleh semua orang yang menyimpan nomor bot (dan nomornya disimpan balik oleh bot).
+
 ● **contacts:** Hanya kontak yang saling simpan yang dapat melihat status.
+
 ● **contact_blacklist:** Kecuali orang-orang tertentu di daftar hitam.
+
 ● **none:** Tidak ada yang bisa melihat status bot.
 
 > [!NOTE]
@@ -2176,7 +2237,9 @@ console.log(`Pengaturan tanda terima baca berhasil diubah menjadi: ${value}`)
 ```
 
 Penjelasan Opsi:
+
 ● **all:**bBot akan mengirimkan tanda centang biru setelah membaca pesan. Kamu juga bisa melihat centang biru pada pesan yang kamu kirim ke orang lain.
+
 ● **none:** Bot tidak akan mengirimkan tanda centang biru. Konsekuensinya, bot juga tidak akan bisa melihat apakah pesan yang dikirimkannya sudah dibaca oleh orang lain atau belum.
 
 > [!NOTE]
@@ -2195,8 +2258,11 @@ console.log(`Izin penambahan grup berhasil diubah menjadi: ${value}`)
 ```
 
 Penjelasan Opsi:
+
 ● **all:** Siapa pun yang memiliki nomor bot dapat memasukkannya ke dalam grup tanpa persetujuan.
+
 ● **contacts:** Hanya nomor yang tersimpan di kontak bot yang bisa memasukkannya ke dalam grup.
+
 ● **contact_blacklist:** Semua orang kecuali mereka yang ada di daftar hitam privasi dapat memasukkan bot ke grup.
 
 > [!TIP]
@@ -2251,11 +2317,17 @@ await sock.sendMessage(
 ```
 
 Detail Parameter:
+
 ● **Body Pesan:** Bisa berupa text, image, video, atau extendedTextMessage. Lihat bagian Pesan Media.
+
 ● **broadcast: true:** Mengaktifkan mode pengiriman siaran.
+
 ● **statusJidList:** Daftar JID pengguna yang akan menerima siaran atau yang diizinkan melihat cerita kamu.
+
 ● **ID Target (jid):**
+
 1. Gunakan status@broadcast untuk mengunggah ke **WhatsApp Status**.
+
 2. Gunakan ID@broadcast untuk mengirim ke **Daftar Siaran** tertentu.
 
 > [!TIP]
@@ -2302,11 +2374,17 @@ const sock = makeWASocket({
 ```
 
 Tingkatan Log (Logger Levels):
+
 ● **silent:** Tidak menampilkan log apa pun.
+
 ● **error:** Hanya menampilkan pesan error yang fatal.
+
 ● **warn:** Menampilkan peringatan dan error.
+
 ● **info:** Standar log untuk informasi umum (default).
+
 ● **debug:** Menampilkan detail teknis lengkap (sangat berguna untuk melacak bug).
+
 ● **trace:** Menampilkan seluruh aktivitas data secara mentah.
 
 > [!WARNING]
@@ -2354,8 +2432,11 @@ Jika kamu mengaktifkan log level debug atau trace, kamu akan melihat data mentah
 ```
 
 Struktur Frame:
+
 ● **tag:** Jenis frame atau node (misalnya ib, message, presence).
+
 ● **attrs:** Atribut atau metadata yang berisi informasi pengirim, ID pesan, atau stempel waktu.
+
 ● **content:** Data utama atau konten dari frame tersebut (bisa berupa teks, buffer, atau node anak lainnya).
 
 ### Mendaftarkan Callback untuk Event WebSocket
@@ -2383,8 +2464,11 @@ sock.ws.on('CB:edge_routing,id:abcd,routing_info', (node: BinaryNode) => {
 ```
 
 Mengapa Menggunakan Callback WS?
+
 ● **Efisiensi:** Menangkap data spesifik tanpa harus memfilter semua pesan yang masuk.
+
 ● **Low-Level Control:** Mengakses informasi protokol mentah yang biasanya disembunyikan oleh abstraksi tingkat tinggi.
+
 ● **Fitur Kustom:** Berguna untuk menangani handshake tambahan atau integrasi dengan server edge WhatsApp secara langsung.
 
 ## 💡 Tips & Praktik Terbaik
@@ -2392,16 +2476,23 @@ Mengapa Menggunakan Callback WS?
 Untuk memastikan bot berjalan stabil dalam lingkungan produksi dan menghindari risiko pemblokiran akun, ikuti panduan berikut:
 
 **1. Optimalisasi Performa**
+
 ● **Gunakan Caching:** Simpan metadata grup dan profil pengguna di memori lokal atau Redis. Menarik data langsung dari WhatsApp setiap saat akan memperlambat respon bot.
+
 ● **Kelola Store:** Untuk penggunaan skala besar, jangan mengandalkan file JSON. Gunakan database relasional atau NoSQL seperti MongoDB atau PostgreSQL untuk menyimpan data chat dan kontak.
 
 **2. Kestabilan & Keamanan**
+
 ● **Tangani Rekoneksi:** WhatsApp sering memutus koneksi secara sepihak. Selalu implementasikan logika auto-reconnect pada event connection.update agar bot segera aktif kembali.
+
 ● **Keamanan Kredensial:** Jangan pernah mengunggah folder auth atau file sesi ke repositori publik (GitHub). Gunakan Variabel Lingkungan (.env) untuk menyimpan informasi sensitif.
+
 ● **Penanganan Error:** Selalu bungkus panggilan fungsi sock dengan blok try-catch untuk mencegah bot crash saat terjadi gangguan jaringan atau data yang tidak valid.
 
 **3. Etika & Kebijakan (Anti-Ban)**
+
 ● **Hormati Batas Rate:** Jangan mengirim terlalu banyak pesan dalam waktu singkat (spam). Berikan jeda (delay) acak antara 3-5 detik antar pesan untuk meniru perilaku manusia.
+
 ● **Jangan Spam:** Pastikan fitur Siaran/Broadcast hanya digunakan untuk pelanggan yang memang menginginkan informasi dari toko kamu.
 
 
