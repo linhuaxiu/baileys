@@ -7,10 +7,15 @@
 ## ✨ Fitur Utama
 
 ● **✨ Modern Architecture** – Dibangun menggunakan TypeScript & Node.js 24 untuk performa yang lebih cepat dan kode yang lebih bersih.
+
 ● **🔧 Advanced JID Fix** – Sistem cerdas untuk menangani transisi @lid ke @pn, memastikan pengiriman pesan di grup tetap akurat tanpa error.
+
 ● **🖥 Multi-Device Support** – Kompatibilitas penuh dengan fitur Multi-Device WhatsApp terbaru, stabil untuk penggunaan jangka panjang.
+
 ● **🔐 Enterprise Security** – Keamanan tingkat tinggi dengan dukungan enkripsi End-to-End (E2EE) asli dari protokol WhatsApp.
+
 ● **📨 Rich Media Handling** – Mendukung segala jenis interaksi: teks, media (foto/video/file), polling, hingga interactive product messages.
+
 ● **⚡ Optimized Connection** – Menggunakan identitas Safari 26.4 untuk meminimalisir risiko looping connection dan meningkatkan stabilitas panel.
 
 
